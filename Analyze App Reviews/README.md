@@ -4,6 +4,21 @@ Crawl review Google Play + Apple Store cho bất kỳ app nào, tự động ph�
 theo issue category, xuất ra 1 file Excel + 1 dashboard HTML. Chạy 1 lần
 (không lặp lại theo lịch).
 
+## Cài đặt
+
+**Claude.ai / Claude Desktop:** tải file [`app-review-analyzer.skill`](app-review-analyzer.skill)
+→ Settings → Capabilities → Skills → Upload skill.
+
+**Claude Code:**
+
+```bash
+git clone https://github.com/harry1101-caption/pm-skills-haohn.git
+mkdir -p ~/.claude/skills
+unzip "pm-skills-haohn/Analyze App Reviews/app-review-analyzer.skill" -d ~/.claude/skills/
+```
+
+Sau đó chỉ cần nói: *"Phân tích review app com.example.app (Apple ID 123456789), đặt tên MyApp"*.
+
 ## Trước khi chạy: bật quyền truy cập mạng cho Claude
 
 Skill cần crawl dữ liệu từ `play.google.com` và `itunes.apple.com`, nên phải bật
@@ -21,7 +36,7 @@ có thể do admin tổ chức cấu hình — cần xin quyền nếu bạn kh�
 | Thông tin | Bắt buộc? | Ví dụ |
 |---|---|---|
 | `app_id` (package name Google Play) | Có | `com.example.app` (lấy từ URL Play Store: `...id=THIS_PART`) |
-| `apple_id` (ID số Apple Store) | Có | `1112407590` (lấy từ URL App Store: `.../id1112407590`) |
+| `apple_id` (ID số Apple Store) | Có | `123456789` (lấy từ URL App Store: `.../id123456789`) |
 | `app_name` | Có | Dùng để đặt tên file |
 | `country` / `language` | Không, mặc định `vn`/`vi` | |
 | Số lượng crawl | Không, mặc định 1000/trang x 5 trang (Apple luôn giới hạn ~500 review) | |
